@@ -12,7 +12,7 @@ Produto.prototype.desconto = function (quantia){
 }; 
 
 function Camisa(nome, preco, cor){
-    Produto.call(this, nome, preco)
+    Produto.call(this, nome, preco) //o this representa o objeto camisa, ou seja, o objeto que será instanciado a partir dele
     this.cor = cor
 }
 
