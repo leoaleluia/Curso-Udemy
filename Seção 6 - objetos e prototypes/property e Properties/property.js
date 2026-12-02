@@ -14,7 +14,7 @@ function Produto(nome, preco, estoque, cod){
         enumerable: true, //mostra a chave em um indice
         value: estoque,
         writable: false, //valor não pode ser alterado
-        configurable: false //ninguem alltera a chave pu apagar
+        configurable: false //ninguem altera a chave ou altera
 
     });
     Object.defineProperties(this,{
