@@ -8,14 +8,14 @@
             configurable: false, //não permite configurar ou alterar
         });
 
-        Object.defineProperty(this, 'quantidade',{
+        Object.defineProperty(this, 'quantidade',{ //cria o objeto this.quantidade
             enumerable: true,
             get: function(){
-                return _quantidade
+                return _quantidade //retorna o valor da quantidade (this.quantidade)
             },
             set: function(valor){
                 if(typeof(valor) === 'number' && valor >= 0){
-                    _quantidade = valor
+                    _quantidade = valor //dado manipulavel desse objeto (this.quantidade)
                 }else{
                     console.log("bad value")
                 }
@@ -38,7 +38,7 @@
         }
     }
     /*Entendendo o relacionamento de _quantidade, quantidadeInicial, e this.quantidade. Usamos _quantidade
-      para não mecher com o parametro vindo direto do objeto e não perder o valor, alem disso ele trabalha como "dado" de uso para a manipulação do this.quantidade.
+      para não mecher com o parametro vindo direto do objeto e não perder o valor, alem disso ele trabalha como "dado" de uso para a manipulação do this.quantidade (criado no property).
     */
     function ItemPerecivel(codigo, nome, QtdInicial, diasPVencer){
         ItemEstoque.call(this, codigo, nome, QtdInicial)
