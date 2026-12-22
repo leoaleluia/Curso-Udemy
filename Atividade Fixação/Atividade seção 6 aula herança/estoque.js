@@ -24,7 +24,7 @@
     }
 
     ItemEstoque.prototype.adicionar = function (quantidade){
-            if(quantidade !== 'number' || quantidade <= 0){
+            if(typeof quantidade !== 'number' || quantidade <= 0){
                 console.log("Quantidade ou numero inválido")
                 return;
             }
