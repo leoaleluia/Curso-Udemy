@@ -39,13 +39,30 @@ function Produto(nome, preco, estoqueee, cod){
             enumerable: true,
             value: preco,
             writable: false,
-            configurable: true
+            configurable: true,
+            get: function(){
+                return this.preco
+            },
+            set: function(novoPreco){
+                if(typeof novoPreco !== 'number' || novoPreco <=0){
+                    console.log("verifique e tente novamente")
+                }else{
+                    this.preco = novoPreco
+                }
+            }
+
         }
     })
 }
 
+Produto.prototype.alterarPreco = function (novoPreco){
+    this.preco = novoPreco
+}
+
+
+
 const p1 = new Produto("caixa", 10, 10)
 
 p1.estoquee = 25
-
-console.log(p1.estoquee)
+p1.alterarPreco(20)
+console.log(p1.preco)
